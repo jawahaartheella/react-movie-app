@@ -3,6 +3,7 @@ import { getMovieDetails } from "../../../lib/tmdb";
 import { MovieDetails } from "../../../types";
 import LikeButton from "../../../components/LikeButton";
 import WatchlistButton from "../../../components/WatchlistButton";
+import Navbar from "../../../components/Navbar";
 
 interface PageProps {
     params: Promise<{ id: string }>;
@@ -65,15 +66,16 @@ export default async function MovieDetailsPage({ params }: PageProps) {
             <div className="pattern opacity-40 pointer-events-none" />
 
             <div className="details-wrapper">
-                {/* Navigation Bar */}
-                <nav className="mb-8">
+                <Navbar></Navbar>
+
+                <div className="mb-8 mt-4">
                     <Link
                         href="/"
                         className="inline-flex items-center gap-2 text-light-200 hover:text-white transition-colors text-sm font-semibold bg-dark-100/60 border border-light-100/10 px-4 py-2 rounded-xl backdrop-blur-md"
                     >
                         <span>&larr;</span> Back to Movies
                     </Link>
-                </nav>
+                </div>
 
                 {/* Main Movie Content */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
