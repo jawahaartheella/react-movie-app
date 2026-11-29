@@ -21,7 +21,7 @@ export async function signup(formData: FormData) {
     });
 
     if (error) {
-        redirect("/login?error=" + encodeURIComponent(error.message));
+        redirect("/register?error=" + encodeURIComponent(error.message));
     }
 
     revalidatePath("/", "layout");
@@ -38,7 +38,7 @@ export async function login(formData: FormData) {
     });
 
     if (error) {
-        return { error: error.message }
+        redirect("/login?error=" + encodeURIComponent(error.message));
     }
 
     revalidatePath("/", "layout");
@@ -51,6 +51,12 @@ export async function logout() {
 
     revalidatePath("/", "layout");
     redirect("/login");
+}
+
+export async function getCurrentUser() {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    return user;
 }
 
 

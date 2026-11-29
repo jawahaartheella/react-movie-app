@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { login } from "../../lib/auth-actions";
+import { login } from "../../../lib/auth-actions";
 
 export default function LoginPage() {
   return (
