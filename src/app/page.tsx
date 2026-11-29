@@ -1,52 +1,33 @@
 'use client';
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useDebounce } from "react-use";
+
+import { Movie } from "../types";
+
+import { getTrendingMovies, updateSearchCount } from "../lib/actions";
+import { loadMovies } from "../lib/tmdb";
 
 import Search from "../components/Search";
 import Spinner from "../components/Spinner";
 import MovieCard from "../components/MovieCard";
-import ProfileDropdown from "../components/ProfileDropdown";
-import { getTrendingMovies, updateSearchCount } from "../lib/actions";
-import { Movie } from "../types";
-import Link from "next/link";
-
-const API_BASE_URL = "https://api.themoviedb.org/3";
-
-const API_KEY = process.env.NEXT_PUBLIC_TMDB_API_KEY;
-
-const API_OPTIONS = {
-  method: 'GET',
-  headers: {
-    accept: 'application/json',
-    Authorization: `Bearer ${API_KEY}`,
-  },
-};
+import Navbar from "../components/Navbar";
 
 export default function Home() {
   const [searchTerm, setSearchTerm] = useState('');
-  const [errorMessage, setErrorMessage] = useState('');
   const [moviesList, setMoviesList] = useState<Movie[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [debounceSearchTerm, setDebounceSearchTerm] = useState('');
   const [trendingMovies, setTrendingMovies] = useState<any[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
+  const [debounceSearchTerm, setDebounceSearchTerm] = useState('');
 
   const fetchMovies = async (query = '') => {
     setIsLoading(true);
     setErrorMessage('');
 
     try {
-      const endPoint = query
-        ? `${API_BASE_URL}/search/movie?query=${encodeURIComponent(query)}`
-        : `${API_BASE_URL}/discover/movie?sort_by=popularity.desc`;
-
-      const response = await fetch(endPoint, API_OPTIONS);
-
-      if (!response.ok) {
-        throw new Error('Error fetching the movies');
-      }
-
-      const data = await response.json();
+      const data = await loadMovies(query);
 
       if (data.Response === 'False') {
         setErrorMessage(data.Error || 'Failed to fetch movies');
@@ -100,15 +81,7 @@ export default function Home() {
       <div className="pattern" />
 
       <div className="wrapper">
-        {/* Navigation Bar: Logo on the Left, Profile on the Right */}
-        <nav className="flex items-center justify-between w-full mb-4 z-20 relative">
-          <Link href="/" className="hover:opacity-80 transition-opacity">
-            <img src="/logo-no-bg.svg" alt="Logo" className="w-12 h-auto" />
-          </Link>
-
-          <ProfileDropdown />
-        </nav>
-
+        <Navbar></Navbar>
         <header>
           <img src="/hero.png" alt="Hero banner" />
           <h1>
