@@ -1,13 +1,7 @@
 import Link from "next/link"
 import ProfileDropdown from "./ProfileDropdown"
-import { getCurrentUser } from "../lib/auth-actions";
 
 export default function Navbar() {
-
-    const getUser = async () => {
-        return await getCurrentUser();
-    }
-
     return (
         <>
             {/* Navigation Bar: Logo on the Left, Profile on the Right */}

@@ -92,7 +92,7 @@ export default async function MovieDetailsPage({ params }: PageProps) {
                         {/* Action Buttons: Like & Add to Watchlist (Modular Server Components) */}
                         <div className="w-full max-w-[340px] space-y-3">
                             <LikeButton movieId={movie.id} />
-                            <WatchlistButton movieId={movie.id} />
+                            <WatchlistButton movie={movie} />
                         </div>
                     </div>
 
@@ -193,7 +193,7 @@ export default async function MovieDetailsPage({ params }: PageProps) {
                                             <h3 className="text-sm font-bold text-white line-clamp-1 w-full">
                                                 {actor.original_name}
                                             </h3>
-                                            <p className="text-xs text-light-200 line-clamp-1 mt-0.5 w-full">
+                                            <p className="text-xs text-light-200 line-clamp-1 mt-0.5 w-full" title={actor.character}>
                                                 {actor.character}
                                             </p>
                                         </div>

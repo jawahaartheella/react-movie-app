@@ -29,12 +29,6 @@ export default function Home() {
     try {
       const data = await loadMovies(query);
 
-      if (data.Response === 'False') {
-        setErrorMessage(data.Error || 'Failed to fetch movies');
-        setMoviesList([]);
-        return;
-      }
-
       setMoviesList(data.results || []);
 
       if (query && query.trim().length >= 3 && data.results && data.results.length > 0) {

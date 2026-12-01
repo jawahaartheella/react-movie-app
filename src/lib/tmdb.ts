@@ -1,6 +1,12 @@
 "use server"
 
-const API_BASE_URL = "https://api.themoviedb.org/3";
+import dns from "node:dns";
+
+// Prioritize IPv4 to prevent ECONNRESET on networks with unstable IPv6 routing
+// Forces Node.js to resolve IPv4 addresses first, eliminating ECONNRESET
+dns.setDefaultResultOrder("ipv4first");
+
+const API_BASE_URL = "https://api.tmdb.org/3";
 
 const API_KEY = process.env.TMDB_API_KEY;
 

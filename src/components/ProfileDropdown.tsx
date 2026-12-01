@@ -68,7 +68,7 @@ export default function ProfileDropdown() {
             user
               ? (
                 <>
-                  <Link href="/login" onClick={() => setIsOpen(false)}
+                  <Link href="/profile/my-account" onClick={() => setIsOpen(false)}
                     className="flex items-center gap-2.5 
                         px-3.5 py-2.5 hover:bg-light-100/10 rounded-xl 
                         text-sm text-gray-100 hover:text-white 
@@ -82,7 +82,7 @@ export default function ProfileDropdown() {
                     </svg>
                     <span>My Account</span>
                   </Link>
-                  <Link href="/login" onClick={() => setIsOpen(false)}
+                  <Link href="/profile/settings" onClick={() => setIsOpen(false)}
                     className="flex items-center gap-2.5 
                       px-3.5 py-2.5 hover:bg-light-100/10 rounded-xl
                       text-sm text-gray-100 hover:text-white 

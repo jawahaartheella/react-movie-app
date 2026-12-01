@@ -59,3 +59,84 @@ export async function findIfLiked(movieId: number, userId: string): Promise<bool
     }
 }
 
+export async function addLike(movieId: number, userId: string): Promise<any> {
+    try {
+        if (!userId) return false;
+        await sql`
+            INSERT INTO liked_movies(movie_id, user_id)
+            VALUES(
+                ${movieId},
+                ${userId}
+            )
+            ON CONFLICT (user_id, movie_id) DO NOTHING
+        `
+    } catch (error) {
+        console.error("Error liking the movie: ", error);
+    }
+}
+
+export async function removeLike(movieId: number, userId: string): Promise<any> {
+    try {
+        if (!userId) return false;
+
+        await sql`
+            DELETE FROM liked_movies
+            WHERE movie_id=${movieId} AND user_id=${userId}
+        `
+    } catch (error) {
+        console.error("Error disliking the movie: ", error);
+    }
+}
+
+export async function findIfSaved(movieId: number, userId: string): Promise<boolean> {
+    try {
+        if (!userId) return false;
+
+        const res = await sql`
+            SELECT EXISTS (
+                SELECT 1
+                FROM saved_movies
+                WHERE user_id = ${userId} AND movie_id = ${movieId}
+            ) AS is_saved
+        `;
+
+        return res[0].is_saved ?? false;
+    } catch (error) {
+        console.error("Error checking if movie is in watchlist: ", error);
+        return false;
+    }
+}
+
+export async function addToWatchlist(movie: Movie, userId: string): Promise<any> {
+    try {
+        if (!userId) return false;
+        await sql`
+            INSERT INTO saved_movies(movie_id, user_id, title, poster_path)
+            VALUES(
+                ${movie.id},
+                ${userId},
+                ${movie.title},
+                ${movie.poster_path}
+            )
+            ON CONFLICT (user_id, movie_id) DO NOTHING
+        `
+    } catch (error) {
+        console.error("Error adding movie to watchlist: ", error);
+    }
+}
+
+export async function removeFromWatchlist(movieId: number, userId: string): Promise<any> {
+    try {
+        if (!userId) return false;
+
+        await sql`
+            DELETE FROM saved_movies
+            WHERE movie_id=${movieId} AND user_id=${userId}
+        `
+    } catch (error) {
+        console.error("Error removing movie from watchlist: ", error);
+    }
+}
+
+
+
