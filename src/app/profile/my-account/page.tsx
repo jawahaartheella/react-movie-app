@@ -21,9 +21,6 @@ export default async function MyAccountPage() {
     const likedMovies = await getLikedMovies(user.id);
     const watchlist = await getWatchlist(user.id);
 
-    console.log(likedMovies.length);
-    console.log(watchlist.length);
-
     return (
         <main className="min-h-screen relative bg-primary pb-20 overflow-hidden">
             <div className="pattern opacity-35 pointer-events-none" />

@@ -1,7 +1,13 @@
 import Link from "next/link";
 import { login } from "../../../lib/auth-actions";
 
-export default function LoginPage() {
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string }>;
+}) {
+  const { error } = await searchParams;
+
   return (
     <>
       <div className="text-center space-y-2 mb-6">
@@ -12,6 +18,12 @@ export default function LoginPage() {
           Sign in to access your saved watchlist and liked movies
         </p>
       </div>
+
+      {error && (
+        <div className="mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/25 text-red-400 text-xs text-center font-medium">
+          {error}
+        </div>
+      )}
 
       <form action={login} className="space-y-4">
         <div className="space-y-1.5">

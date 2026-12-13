@@ -18,12 +18,12 @@ export default function LikeButton({ movie }: LikeButtonProps) {
         getCurrentUser()
             .then(async (currentUser) => {
                 setUser(currentUser);
-                if (currentUser && movie && movie.id) {
+                if (currentUser && movie?.id) {
                     const response = await findIfLiked(Number(movie.id), currentUser.id);
                     setLikeState(response);
                 }
             });
-    }, [movie.id]);
+    }, [movie?.id]);
 
     const handleLike = async () => {
         if (!user) {
@@ -31,7 +31,7 @@ export default function LikeButton({ movie }: LikeButtonProps) {
             return;
         }
 
-        if (isLoading) return; // Prevent spamming while request is in flight
+        if (!movie || isLoading) return; // Prevent spamming while request is in flight
         setIsLoading(true);
 
         const nextLikedState = !isLiked;

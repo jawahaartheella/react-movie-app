@@ -87,7 +87,7 @@ export async function changeEmail(
 
     const { error } = await supabase.auth.updateUser(
         { email: newEmail },
-        { emailRedirectTo: "http://localhost:3000/auth/callback" }
+        { emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}/auth/callback` }
     );
 
     if (error) {

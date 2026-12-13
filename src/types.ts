@@ -62,3 +62,37 @@ export interface MovieDetails {
     status?: string;
     production_companies?: ProductionCompany[];
 }
+
+export type PasswordFieldKey = "current" | "new" | "confirm";
+
+export interface PasswordField {
+    key: PasswordFieldKey;
+    id: string;
+    name: string;
+    label: string;
+    placeholder: string;
+}
+
+export const PASSWORD_FIELDS: PasswordField[] = [
+    {
+        key: "current",
+        id: "current-password",
+        name: "currentPassword",
+        label: "Current Password",
+        placeholder: "Enter current password",
+    },
+    {
+        key: "new",
+        id: "new-password",
+        name: "newPassword",
+        label: "New Password",
+        placeholder: "Enter new password",
+    },
+    {
+        key: "confirm",
+        id: "confirm-password",
+        name: "confirmPassword",
+        label: "Confirm New Password",
+        placeholder: "Confirm new password",
+    },
+];
