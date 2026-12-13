@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { getCurrentUser } from "../lib/auth-actions";
 import { addToWatchlist, findIfSaved, removeFromWatchlist } from "../lib/actions";
 import { Movie } from "../types";
@@ -13,6 +14,7 @@ export default function WatchlistButton({ movie }: WatchlistButtonProps) {
     const [user, setUser] = useState(null);
     const [isSaved, setSavedState] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
+    const router = useRouter();
 
     useEffect(() => {
         getCurrentUser()
@@ -27,7 +29,7 @@ export default function WatchlistButton({ movie }: WatchlistButtonProps) {
 
     const handleWatchlist = async () => {
         if (!user) {
-            alert("Please login to save a movie to your watchlist.");
+            router.push("/login?error=" + encodeURIComponent("Please sign in to save movies to your watchlist."));
             return;
         }
 

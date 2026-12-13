@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { getCurrentUser } from "../lib/auth-actions";
 import { addLike, findIfLiked, removeLike } from "../lib/actions";
 import { Movie } from "../types";
@@ -13,6 +14,7 @@ export default function LikeButton({ movie }: LikeButtonProps) {
     const [user, setUser] = useState(null);
     const [isLiked, setLikeState] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
+    const router = useRouter();
 
     useEffect(() => {
         getCurrentUser()
@@ -27,7 +29,7 @@ export default function LikeButton({ movie }: LikeButtonProps) {
 
     const handleLike = async () => {
         if (!user) {
-            alert("Please login to like a movie.");
+            router.push("/login?error=" + encodeURIComponent("Please sign in to like movies."));
             return;
         }
 
