@@ -29,7 +29,9 @@ export default function LikeButton({ movie }: LikeButtonProps) {
 
     const handleLike = async () => {
         if (!user) {
-            router.push("/login?error=" + encodeURIComponent("Please sign in to like movies."));
+            if (window.confirm("Please sign in to like movies. Would you like to go to the login page?")) {
+                router.push("/login");
+            }
             return;
         }
 

@@ -29,7 +29,9 @@ export default function WatchlistButton({ movie }: WatchlistButtonProps) {
 
     const handleWatchlist = async () => {
         if (!user) {
-            router.push("/login?error=" + encodeURIComponent("Please sign in to save movies to your watchlist."));
+            if (window.confirm("Please sign in to save movies to your watchlist. Would you like to go to the login page?")) {
+                router.push("/login");
+            }
             return;
         }
 
