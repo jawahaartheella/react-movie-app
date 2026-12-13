@@ -25,7 +25,7 @@ export default async function LoginPage({
         </div>
       )}
 
-      <form action={login} className="space-y-4">
+      <form action={login} noValidate className="space-y-4">
         <div className="space-y-1.5">
           <label className="block text-xs font-semibold uppercase tracking-wider text-light-200 ml-1">
             Email

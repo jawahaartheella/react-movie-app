@@ -8,7 +8,7 @@ export function EmailUpdateForm({ user }) {
     const [state, formAction, isPending] = useActionState(changeEmail, null);
 
     return (
-        <form action={formAction} className="space-y-4">
+        <form action={formAction} noValidate className="space-y-4">
             <div className="space-y-1.5">
                 <label className="block text-xs font-semibold uppercase 
                         tracking-wider text-light-200 ml-1">

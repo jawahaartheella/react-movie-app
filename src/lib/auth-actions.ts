@@ -5,6 +5,12 @@ import { redirect } from "next/navigation";
 import { createClient } from "./supabase/server";
 import { sql } from "./db";
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function isValidEmail(email: string) {
+    return EMAIL_REGEX.test(email);
+}
+
 function getAuthFormDetails(formFields: string[], formData: FormData) {
     return Object.fromEntries(
         formFields.map((f) => [f, formData.get(f) as string])
@@ -14,13 +20,26 @@ function getAuthFormDetails(formFields: string[], formData: FormData) {
 export async function signup(formData: FormData) {
     const supabase = await createClient();
     const { name, email, password } = getAuthFormDetails(["name", "email", "password"], formData);
+    const trimmedEmail = email?.trim();
+
+    if (!name?.trim()) {
+        redirect("/register?error=" + encodeURIComponent("Please enter your name."));
+    }
+
+    if (!trimmedEmail || !isValidEmail(trimmedEmail)) {
+        redirect("/register?error=" + encodeURIComponent("Please enter a valid email address."));
+    }
+
+    if (!password) {
+        redirect("/register?error=" + encodeURIComponent("Please enter a password."));
+    }
 
     const { error } = await supabase.auth.signUp({
-        email,
+        email: trimmedEmail,
         password,
         options: {
             data: {
-                display_name: name
+                display_name: name.trim()
             }
         }
     });
@@ -36,9 +55,18 @@ export async function signup(formData: FormData) {
 export async function login(formData: FormData) {
     const supabase = await createClient();
     const { email, password } = getAuthFormDetails(["email", "password"], formData);
+    const trimmedEmail = email?.trim();
+
+    if (!trimmedEmail || !isValidEmail(trimmedEmail)) {
+        redirect("/login?error=" + encodeURIComponent("Please enter a valid email address."));
+    }
+
+    if (!password) {
+        redirect("/login?error=" + encodeURIComponent("Please enter your password."));
+    }
 
     const { error } = await supabase.auth.signInWithPassword({
-        email,
+        email: trimmedEmail,
         password
     });
 
@@ -79,6 +107,10 @@ export async function changeEmail(
 
     if (!newEmail) {
         return { error: "Email is required" };
+    }
+
+    if (!isValidEmail(newEmail)) {
+        return { error: "Please enter a valid email address." };
     }
 
     if (newEmail.toLowerCase() === user?.email?.toLowerCase()) {
