@@ -59,14 +59,16 @@ export async function findIfLiked(movieId: number, userId: string): Promise<bool
     }
 }
 
-export async function addLike(movieId: number, userId: string): Promise<any> {
+export async function addLike(movie: Movie, userId: string): Promise<any> {
     try {
         if (!userId) return false;
         await sql`
-            INSERT INTO liked_movies(movie_id, user_id)
+            INSERT INTO liked_movies(movie_id, user_id, title, poster_path)
             VALUES(
-                ${movieId},
-                ${userId}
+                ${movie.id},
+                ${userId},
+                ${movie.title},
+                ${movie.poster_path}
             )
             ON CONFLICT (user_id, movie_id) DO NOTHING
         `
@@ -138,5 +140,38 @@ export async function removeFromWatchlist(movieId: number, userId: string): Prom
     }
 }
 
+export async function getLikedMovies(userId: string) {
+    try {
+        if (!userId) return [];
+
+        const res = await sql`
+            SELECT * FROM liked_movies
+            WHERE user_id=${userId}
+            ORDER BY created_at DESC
+        `
+
+        return res
+    } catch (error) {
+        console.error("Error fetching liked movies: ", error);
+        return [];
+    }
+}
+
+export async function getWatchlist(userId: string) {
+    try {
+        if (!userId) return [];
+
+        const res = await sql`
+            SELECT * FROM saved_movies
+            WHERE user_id=${userId}
+            ORDER BY created_at DESC
+        `;
+
+        return res;
+    } catch (error) {
+        console.error("Error fetching watchlist: ", error);
+        return [];
+    }
+}
 
 

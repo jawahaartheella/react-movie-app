@@ -16,6 +16,22 @@ export default function RegisterPage() {
       <form action={signup} className="space-y-4">
         <div className="space-y-1.5">
           <label className="block text-xs font-semibold uppercase tracking-wider text-light-200 ml-1">
+            Name
+          </label>
+          <input
+            className="w-full bg-dark-100/60 
+              border border-light-100/15 focus:border-[#AB8BFF] focus:ring-1 focus:ring-[#AB8BFF] rounded-xl
+              px-4 py-3 text-sm text-white placeholder-light-200/40 
+              outline-hidden transition-all shadow-inner shadow-light-100/5"
+            type="text"
+            name="name"
+            placeholder="Enter your full name"
+            required
+          />
+        </div>
+
+        <div className="space-y-1.5">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-light-200 ml-1">
             Email
           </label>
           <input

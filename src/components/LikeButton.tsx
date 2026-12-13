@@ -3,12 +3,13 @@
 import { useEffect, useState } from "react";
 import { getCurrentUser } from "../lib/auth-actions";
 import { addLike, findIfLiked, removeLike } from "../lib/actions";
+import { Movie } from "../types";
 
 interface LikeButtonProps {
-    movieId?: number | string;
+    movie?: Movie;
 }
 
-export default function LikeButton({ movieId }: LikeButtonProps) {
+export default function LikeButton({ movie }: LikeButtonProps) {
     const [user, setUser] = useState(null);
     const [isLiked, setLikeState] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
@@ -17,12 +18,12 @@ export default function LikeButton({ movieId }: LikeButtonProps) {
         getCurrentUser()
             .then(async (currentUser) => {
                 setUser(currentUser);
-                if (currentUser && movieId) {
-                    const response = await findIfLiked(Number(movieId), currentUser.id);
+                if (currentUser && movie && movie.id) {
+                    const response = await findIfLiked(Number(movie.id), currentUser.id);
                     setLikeState(response);
                 }
             });
-    }, [movieId]);
+    }, [movie.id]);
 
     const handleLike = async () => {
         if (!user) {
@@ -39,9 +40,9 @@ export default function LikeButton({ movieId }: LikeButtonProps) {
 
         try {
             if (isLiked) {
-                await removeLike(Number(movieId), user.id);
+                await removeLike(Number(movie.id), user.id);
             } else {
-                await addLike(Number(movieId), user.id);
+                await addLike(movie, user.id);
             }
         } catch (error) {
             console.log("Error occured while adding a like: ", error);

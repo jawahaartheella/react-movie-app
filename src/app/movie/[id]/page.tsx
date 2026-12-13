@@ -91,7 +91,7 @@ export default async function MovieDetailsPage({ params }: PageProps) {
 
                         {/* Action Buttons: Like & Add to Watchlist (Modular Server Components) */}
                         <div className="w-full max-w-[340px] space-y-3">
-                            <LikeButton movieId={movie.id} />
+                            <LikeButton movie={movie} />
                             <WatchlistButton movie={movie} />
                         </div>
                     </div>
